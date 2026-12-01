@@ -1,0 +1,260 @@
+
+<h2 class="sr-only">BFS vs DFS Algorithm Performance Comparison Dashboard</h2>
+
+<div style="padding: 1.5rem 0 0;">
+
+  <!-- Header -->
+  <div style="margin-bottom: 1.5rem;">
+    <p style="font-size: 13px; color: var(--color-text-secondary); margin: 4px 0 0;">Search Algorithm Performance Analysis — Milestone 4</p>
+  </div>
+
+  <!-- Summary Metric Cards -->
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-bottom: 1.5rem;">
+    <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 1rem; text-align: center;">
+      <div style="font-size: 12px; color: var(--color-text-secondary); margin-bottom: 4px;">Nodes — BFS</div>
+      <div style="font-size: 22px; font-weight: 500; color: var(--color-text-info);">1,369</div>
+    </div>
+    <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 1rem; text-align: center;">
+      <div style="font-size: 12px; color: var(--color-text-secondary); margin-bottom: 4px;">Nodes — DFS</div>
+      <div style="font-size: 22px; font-weight: 500; color: var(--color-text-warning);">1,030</div>
+    </div>
+    <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 1rem; text-align: center;">
+      <div style="font-size: 12px; color: var(--color-text-secondary); margin-bottom: 4px;">Memory — BFS</div>
+      <div style="font-size: 22px; font-weight: 500; color: var(--color-text-info);">4,105</div>
+    </div>
+    <div style="background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 1rem; text-align: center;">
+      <div style="font-size: 12px; color: var(--color-text-secondary); margin-bottom: 4px;">Memory — DFS</div>
+      <div style="font-size: 22px; font-weight: 500; color: var(--color-text-warning);">31</div>
+    </div>
+  </div>
+
+  <!-- Row 1: Bar charts side by side -->
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 1.5rem;">
+
+    <!-- Nodes Visited -->
+    <div style="background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem;">
+      <div style="display: flex; gap: 12px; margin-bottom: 8px; font-size: 12px; color: var(--color-text-secondary);">
+        <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:2px;background:#378ADD;display:inline-block;"></span>BFS</span>
+        <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:2px;background:#EF9F27;display:inline-block;"></span>DFS</span>
+      </div>
+      <div style="position: relative; height: 160px;">
+        <canvas id="nodesChart" role="img" aria-label="Bar chart comparing nodes visited: BFS 1369, DFS 1030">BFS: 1369 nodes. DFS: 1030 nodes.</canvas>
+      </div>
+      <div style="text-align:center; font-size: 12px; color: var(--color-text-secondary); margin-top: 6px; font-weight: 500;">Nodes visited</div>
+    </div>
+
+    <!-- Memory Used -->
+    <div style="background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem;">
+      <div style="display: flex; gap: 12px; margin-bottom: 8px; font-size: 12px; color: var(--color-text-secondary);">
+        <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:2px;background:#378ADD;display:inline-block;"></span>BFS</span>
+        <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:2px;background:#EF9F27;display:inline-block;"></span>DFS</span>
+      </div>
+      <div style="position: relative; height: 160px;">
+        <canvas id="memChart" role="img" aria-label="Bar chart comparing peak memory: BFS 4105, DFS 31">BFS: 4105 memory units. DFS: 31 memory units.</canvas>
+      </div>
+      <div style="text-align:center; font-size: 12px; color: var(--color-text-secondary); margin-top: 6px; font-weight: 500;">Memory used (peak)</div>
+    </div>
+  </div>
+
+  <!-- Row 2: Execution time + Radar -->
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 1.5rem;">
+
+    <!-- Execution Time -->
+    <div style="background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem;">
+      <div style="display: flex; gap: 12px; margin-bottom: 8px; font-size: 12px; color: var(--color-text-secondary);">
+        <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:2px;background:#378ADD;display:inline-block;"></span>BFS</span>
+        <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:2px;background:#EF9F27;display:inline-block;"></span>DFS</span>
+      </div>
+      <div style="position: relative; height: 160px;">
+        <canvas id="timeChart" role="img" aria-label="Bar chart comparing execution time: BFS 3.67ms, DFS 1.96ms">BFS: 3.67ms. DFS: 1.96ms.</canvas>
+      </div>
+      <div style="text-align:center; font-size: 12px; color: var(--color-text-secondary); margin-top: 6px; font-weight: 500;">Execution time (ms)</div>
+    </div>
+
+    <!-- Radar chart -->
+    <div style="background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem;">
+      <div style="display: flex; gap: 12px; margin-bottom: 8px; font-size: 12px; color: var(--color-text-secondary);">
+        <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:2px;background:#378ADD;display:inline-block;"></span>BFS</span>
+        <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:2px;background:#EF9F27;display:inline-block;"></span>DFS</span>
+      </div>
+      <div style="position: relative; height: 160px;">
+        <canvas id="radarChart" role="img" aria-label="Radar chart comparing BFS and DFS across four dimensions: speed, memory efficiency, nodes efficiency, optimality">Multi-dimensional performance radar.</canvas>
+      </div>
+      <div style="text-align:center; font-size: 12px; color: var(--color-text-secondary); margin-top: 6px; font-weight: 500;">Multi-metric radar</div>
+    </div>
+  </div>
+
+  <!-- Properties comparison -->
+  <div style="background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; margin-bottom: 1.5rem;">
+    <div style="font-size: 13px; font-weight: 500; color: var(--color-text-secondary); margin-bottom: 12px;">Algorithm properties</div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 12px;">
+      
+      <div style="text-align:center;">
+        <div style="font-size: 12px; color: var(--color-text-secondary); margin-bottom: 6px;">Solution depth</div>
+        <div style="display:flex;justify-content:center;gap:8px;">
+          <div style="background: var(--color-background-info); color: var(--color-text-info); font-size: 13px; font-weight: 500; padding: 6px 14px; border-radius: var(--border-radius-md);">BFS: 6</div>
+          <div style="background: var(--color-background-warning); color: var(--color-text-warning); font-size: 13px; font-weight: 500; padding: 6px 14px; border-radius: var(--border-radius-md);">DFS: 6</div>
+        </div>
+      </div>
+
+      <div style="text-align:center;">
+        <div style="font-size: 12px; color: var(--color-text-secondary); margin-bottom: 6px;">Optimal?</div>
+        <div style="display:flex;justify-content:center;gap:8px;">
+          <div style="background: var(--color-background-success); color: var(--color-text-success); font-size: 13px; font-weight: 500; padding: 6px 14px; border-radius: var(--border-radius-md);">BFS ✓</div>
+          <div style="background: var(--color-background-danger); color: var(--color-text-danger); font-size: 13px; font-weight: 500; padding: 6px 14px; border-radius: var(--border-radius-md);">DFS ✗</div>
+        </div>
+      </div>
+
+      <div style="text-align:center;">
+        <div style="font-size: 12px; color: var(--color-text-secondary); margin-bottom: 6px;">Complete?</div>
+        <div style="display:flex;justify-content:center;gap:8px;">
+          <div style="background: var(--color-background-success); color: var(--color-text-success); font-size: 13px; font-weight: 500; padding: 6px 14px; border-radius: var(--border-radius-md);">BFS ✓</div>
+          <div style="background: var(--color-background-success); color: var(--color-text-success); font-size: 13px; font-weight: 500; padding: 6px 14px; border-radius: var(--border-radius-md);">DFS ✓</div>
+        </div>
+      </div>
+
+      <div style="text-align:center;">
+        <div style="font-size: 12px; color: var(--color-text-secondary); margin-bottom: 6px;">Speed winner</div>
+        <div style="background: var(--color-background-warning); color: var(--color-text-warning); font-size: 13px; font-weight: 500; padding: 6px 14px; border-radius: var(--border-radius-md); display:inline-block;">DFS — 1.87× faster</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Insight summary -->
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+    <div style="border-left: 3px solid #378ADD; padding-left: 12px;">
+      <div style="font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px;">BFS — Breadth-first search</div>
+      <div style="font-size: 12px; color: var(--color-text-secondary); line-height: 1.6;">Visits more nodes (1,369) and uses significantly more memory (4,105 peak). However, it guarantees an <strong style="font-weight:500">optimal solution</strong> and is complete. Execution time: 3.67 ms.</div>
+    </div>
+    <div style="border-left: 3px solid #EF9F27; padding-left: 12px;">
+      <div style="font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px;">DFS — Depth-first search</div>
+      <div style="font-size: 12px; color: var(--color-text-secondary); line-height: 1.6;">Far more memory-efficient (only 31 peak) and faster (1.96 ms). It found the same depth-6 solution but is <strong style="font-weight:500">not guaranteed to be optimal</strong>. Still complete in this case.</div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const bfsBlue = '#378ADD';
+const dfsAmber = '#EF9F27';
+const bfsBlueFade = 'rgba(55,138,221,0.15)';
+const dfsAmberFade = 'rgba(239,159,39,0.15)';
+
+const sharedOpts = {
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ' ' + ctx.parsed.y.toLocaleString() } } },
+  scales: {
+    x: { grid: { display: false }, ticks: { color: '#888', font: { size: 11 } } },
+    y: { grid: { color: 'rgba(128,128,128,0.1)' }, ticks: { color: '#888', font: { size: 11 }, callback: v => v.toLocaleString() } }
+  }
+};
+
+new Chart(document.getElementById('nodesChart'), {
+  type: 'bar',
+  data: {
+    labels: ['BFS', 'DFS'],
+    datasets: [{
+      data: [1369, 1030],
+      backgroundColor: [bfsBlue, dfsAmber],
+      borderColor: [bfsBlue, dfsAmber],
+      borderWidth: 1,
+      borderRadius: 4,
+      borderSkipped: false
+    }]
+  },
+  options: { ...sharedOpts }
+});
+
+new Chart(document.getElementById('memChart'), {
+  type: 'bar',
+  data: {
+    labels: ['BFS', 'DFS'],
+    datasets: [{
+      data: [4105, 31],
+      backgroundColor: [bfsBlue, dfsAmber],
+      borderColor: [bfsBlue, dfsAmber],
+      borderWidth: 1,
+      borderRadius: 4,
+      borderSkipped: false
+    }]
+  },
+  options: { ...sharedOpts }
+});
+
+new Chart(document.getElementById('timeChart'), {
+  type: 'bar',
+  data: {
+    labels: ['BFS', 'DFS'],
+    datasets: [{
+      data: [3.6698, 1.9567],
+      backgroundColor: [bfsBlue, dfsAmber],
+      borderColor: [bfsBlue, dfsAmber],
+      borderWidth: 1,
+      borderRadius: 4,
+      borderSkipped: false
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ' ' + ctx.parsed.y.toFixed(4) + ' ms' } } },
+    scales: {
+      x: { grid: { display: false }, ticks: { color: '#888', font: { size: 11 } } },
+      y: { grid: { color: 'rgba(128,128,128,0.1)' }, ticks: { color: '#888', font: { size: 11 }, callback: v => v.toFixed(1) + ' ms' } }
+    }
+  }
+});
+
+// Radar: normalize each metric to 0–100 scale
+// Speed: inverse of time (higher = faster), Memory efficiency: inverse of memory, Nodes efficiency: inverse of nodes, Optimality: BFS=100 DFS=0, Completeness: both 100
+const bfsSpeed = (1/3.6698)*100 / ((1/3.6698 + 1/1.9567)/2 * 1) ;
+// Simpler normalized scores (out of 100):
+// Speed: DFS is faster → DFS=100, BFS=100*(1.9567/3.6698)=53
+// Mem eff: DFS=100, BFS=100*(31/4105)=0.75 → for visual use log scale idea but keep simple
+// Nodes eff: DFS=100*(1030/1369)=75, BFS=100 base → invert: DFS = 100, BFS=100*(1030/1369)=75
+// Optimality: BFS=100, DFS=0
+// Completeness: both 100
+
+new Chart(document.getElementById('radarChart'), {
+  type: 'radar',
+  data: {
+    labels: ['Speed', 'Memory efficiency', 'Nodes efficiency', 'Optimality', 'Completeness'],
+    datasets: [
+      {
+        label: 'BFS',
+        data: [53, 1, 75, 100, 100],
+        borderColor: bfsBlue,
+        backgroundColor: bfsBlueFade,
+        borderWidth: 1.5,
+        pointBackgroundColor: bfsBlue,
+        pointRadius: 3
+      },
+      {
+        label: 'DFS',
+        data: [100, 100, 100, 0, 100],
+        borderColor: dfsAmber,
+        backgroundColor: dfsAmberFade,
+        borderWidth: 1.5,
+        pointBackgroundColor: dfsAmber,
+        pointRadius: 3,
+        borderDash: [4, 3]
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      r: {
+        min: 0, max: 100,
+        grid: { color: 'rgba(128,128,128,0.15)' },
+        angleLines: { color: 'rgba(128,128,128,0.2)' },
+        pointLabels: { color: '#888', font: { size: 10 } },
+        ticks: { display: false }
+      }
+    }
+  }
+});
+</script>
